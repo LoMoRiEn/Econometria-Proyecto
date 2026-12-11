@@ -1,11 +1,11 @@
-"""Ejecuta los tres cuadernos de principio a fin, en orden, y guarda las salidas en el .ipynb.
+"""Ejecuta los dos cuadernos de principio a fin, en orden, y guarda las salidas en el .ipynb.
 
 Equivale a «Restart & Run All» en cada cuaderno. Uso, desde la raíz del repositorio:
 
     python codigo/ejecutar_cuadernos.py
 
-Cada cuaderno se ejecuta con `codigo/` como directorio de trabajo (así encuentra `enoe.py`
-y `modelos.py`). Si alguna verificación falla, el cuaderno 03 lanza un error y este script se detiene.
+Cada cuaderno se ejecuta con `codigo/` como directorio de trabajo (así encuentra `enoe.py`)
+). Si alguna verificación falla, el cuaderno 02 lanza un error y este script se detiene.
 Los cuadros y figuras quedan en `resultados/`.
 """
 import sys
@@ -17,9 +17,8 @@ from nbclient import NotebookClient
 
 CODIGO = Path(__file__).resolve().parent
 CUADERNOS = [
-    "01_datos_y_construccion.ipynb",
-    "02_estimacion.ipynb",
-    "03_verificacion.ipynb",
+    "01_datos_y_descriptivos.ipynb",
+    "02_estimacion_y_verificacion.ipynb",
 ]
 
 

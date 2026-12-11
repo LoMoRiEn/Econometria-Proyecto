@@ -1,8 +1,6 @@
 {
-  "n_25_54": 166467,
-  "n_modelo": 165958,
-  "n_descartados_por_faltantes": 509,
-  "n_mujeres": 88168,
-  "n_hombres": 77790,
-  "n_upm": 21036
+  "mujeres_25_54": 88410,
+  "n_modelo": 88167,
+  "descartadas_por_faltantes": 243,
+  "n_upm": 20572
 }
