@@ -1,0 +1,72 @@
+# =============================================================
+#  Econometría I — Facultad de Ciencias, UNAM
+#  Archivos que NO se versionan
+# =============================================================
+# Nota sobre los patrones: `*/.DS_Store/` y `*/.Rhistory/` de la
+# versión anterior no funcionaban, porque la barra final los hace
+# coincidir sólo con directorios y ambos son archivos. Los patrones
+# sin barra ni prefijo ya aplican en todos los subdirectorios.
+
+# --- Sistema operativo -----------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Jupyter ---------------------------------------------------
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+*.nbconvert.ipynb
+
+# --- Python ----------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# --- R ---------------------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+
+# --- Editores --------------------------------------------------
+.vscode/
+.idea/
+*.swp
+
+# --- Credenciales: nunca subir ---------------------------------
+.env
+*.key
+api_keys*.py
+credentials*.json
+
+# --- Artefactos generados por los propios notebooks ------------
+# Los notebooks crean estos archivos con joblib.dump o equivalente,
+# de modo que se regeneran al ejecutarlos. Versionarlos sólo infla
+# el repositorio: OLM_01_model.pkl pesaba 2.9 MB.
+*.pkl
+*.joblib
+*.h5
+*.keras
+
+# --- Datos pesados o intermedios --------------------------------
+# Los conjuntos de datos del curso SÍ se versionan: son pequeños y
+# necesarios para reproducir los ejemplos. Se excluyen sólo los
+# formatos voluminosos o de trabajo intermedio.
+*.parquet
+*.feather
+*.sqlite
+*.zip
+*.tar.gz
+
+# --- Modelos de lenguaje descargados en caché ------------------
+*/bert-base-uncased/
+*/facebook/
+.cache/
+
+# --- Proyecto: archivo completo de INEGI (se baja a mano, ver README) ---
+datos/crudo/

@@ -1,0 +1,17 @@
+sexo,efecto,esperado,ame_pp,lo_pp,hi_pp,coincide
+mujer,nino1,-,-4.779,-6.03,-3.529,True
+mujer,nino2mas,-,-11.62,-14.063,-9.178,True
+hombre,nino1,0+,0.841,-0.097,1.779,True
+hombre,nino2mas,0+,-0.255,-2.02,1.509,True
+mujer,escolaridad,+,2.013,1.885,2.142,True
+hombre,escolaridad,+,0.59,0.512,0.668,True
+mujer,casado,-,-25.541,-26.942,-24.139,True
+mujer,union_libre,-,-18.161,-19.59,-16.732,True
+hombre,casado,+,10.032,8.989,11.075,True
+hombre,union_libre,+,10.249,9.184,11.315,True
+mujer,sep_div_viudo,+,2.957,1.373,4.542,True
+mujer,esc611,-,-4.014,-5.118,-2.91,True
+hombre,esc611,0,0.988,0.277,1.699,False
+hombre,rural,+,1.128,0.409,1.847,True
+mujer,edad,U invertida,0.103,0.033,0.173,True
+hombre,edad,casi plano,-0.053,-0.099,-0.007,True

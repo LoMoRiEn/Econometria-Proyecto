@@ -1,0 +1,7 @@
+indicador,grupo,calculado,publicado,diferencia,tolerancia,pasa
+tasa_pct,total,59.032,59.0,0.032,0.05,True
+tasa_pct,mujeres,45.929,45.9,0.029,0.05,True
+tasa_pct,hombres,73.91,73.9,0.01,0.05,True
+pea_millones,total,61.963,62.0,-0.037,0.05,True
+pea_millones,mujeres,25.633,25.6,0.033,0.05,True
+pea_millones,hombres,36.329,36.3,0.029,0.05,True

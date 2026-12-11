@@ -1,0 +1,13 @@
+tipo,verificacion,resultado,tolerancia,pasa
+V1 número publicado,"tasa de participación y PEA (total, mujeres, hombres) contra boletín INEGI 3T 2026",diferencia máxima 0.037,0.05,True
+V2 dos implementaciones,"coeficientes: MV a mano contra GLM de statsmodels (logit y probit, ambos sexos)",diferencia máxima 6.94e-10,1e-8,True
+V2 dos implementaciones,"errores estándar agrupados contra statsmodels, sin pesos (Logit/Probit)",desviación máxima de la razón respecto de 1: 5.32e-13,1e-3,True
+V2 dos implementaciones,"errores estándar agrupados contra statsmodels, ponderados (GLM freq_weights)",desviación máxima de la razón respecto de 1: 9.20e-07,1e-3,True
+V2 dos implementaciones,"AME propio contra get_margeff (logit y probit, ambos sexos)",diferencia máxima 1.07e-15,1e-10,True
+V2 dos implementaciones,"AME propio contra predict (logit y probit, ambos sexos)",diferencia máxima 5.55e-17,1e-10,True
+V2 dos implementaciones,"AME propio contra derivada numérica con predict (logit y probit, ambos sexos)",diferencia máxima 1.88e-13,1e-06,True
+V3 identidades,score ponderado = 0 en todos los regresores (logit y probit),máximo |score medio| 7.56e-10,1e-7,True
+V3 identidades,logit: tasa ponderada predicha = observada,diferencia máxima 5.66e-15,1e-9,True
+V3 identidades,"probabilidades ajustadas dentro de (0, 1)","mínimo 6.35e-02, máximo 0.996461","(0, 1)",True
+V3 identidades,matriz de regresores de rango completo (sin colinealidad perfecta),"rango 42 de 42 columnas; número de condición 1,595",rango completo y número de condición < 1e8,True
+V3 identidades,"construcción de hogares: hogares = jefes, un jefe por hogar, llave única, suma de niños","125,044 hogares = 125,044 jefes; duplicados con la llave completa 0; sin n_pro_viv habría 15,720",igualdad exacta,True
