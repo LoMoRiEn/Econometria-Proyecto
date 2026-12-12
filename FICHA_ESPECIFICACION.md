@@ -39,10 +39,12 @@ Un hogar se identifica con `cd_a, cve_ent, con, v_sel, n_pro_viv, n_hog, h_mud`.
 - **Errores estándar:** agrupados por unidad primaria de muestreo (`upm`). Se comparan con los clásicos y los robustos.
 - **Efectos:** efecto marginal promedio (`get_margeff(at='overall', dummy=True)`), en puntos porcentuales, con intervalo
   de confianza al 95 %. Se muestra también el efecto en la media, para ver la diferencia.
-- **Pruebas:** `hijos_nv = ninos_0_5`; `ninos_0_5 = ninos_6_11`; prueba conjunta de las tres variables de hijos igual a cero.
+- **Pruebas (de Wald):** `hijos_nv = ninos_0_5`; `ninos_0_5 = ninos_6_11`; prueba conjunta de las tres variables de
+  hijos igual a cero.
 - **Comparaciones:** logit contra probit y contra mínimos cuadrados (modelo lineal de probabilidad), contando cuántas
   predicciones caen fuera de 0 a 1; modelo con y sin las variables de niños del hogar.
-- **Estabilidad:** el mismo logit con mujeres de 25 a 44 años, con efectos fijos de entidad y sin estado conyugal.
+- **Estabilidad:** el mismo logit con mujeres de 25 a 44 años, con efectos fijos de entidad, sin estado conyugal y sin
+  escolaridad (estas dos pueden ser en parte consecuencia de tener hijos).
 - **Identificación:** un DAG (notación de las notas del curso, sección 1.9) con las rutas traseras cerradas por los
   controles y la ruta abierta por variables no observadas.
 - **Edad:** efecto total de un año más, combinando `edad` y `edad2`.
@@ -74,4 +76,5 @@ Un hogar se identifica con `cd_a, cve_ent, con, v_sel, n_pro_viv, n_hog, h_mud`.
 - El proyecto empezó comparando hombres y mujeres; se redujo a mujeres por simplicidad. Antes de esta versión se exploraron
   los datos de mujeres, y ya se sabía que `hijos_nv` perdía fuerza al agregar los niños del hogar. Esa expectativa no es una
   predicción hecha antes de ver los datos.
-- El signo esperado de `hijos_nv` (negativo) no se cumple en el modelo completo. No se cambió después de ver el resultado.
+- El signo esperado de `hijos_nv` (negativo) no se cumple en el modelo completo, y su coeficiente cambia de signo según
+  los controles. No se cambió el signo esperado después de ver el resultado; se reporta que no es estable.

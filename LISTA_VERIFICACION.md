@@ -17,7 +17,8 @@ Lista de reproducibilidad del curso, recorrida. `[x]` = comprobado. `[ ]` = lo d
 ## 3. Los datos son los que se cree
 
 - [x] El número de observaciones que usa el modelo (88,167) es el que se reporta.
-- [x] Los faltantes se cuentan y se reportan (escolaridad 230, estado conyugal 14, hijos 2).
+- [x] Los faltantes se cuentan y se reportan (escolaridad 230, estado conyugal 14, hijos 2; algunas mujeres tienen más
+      de uno, así que en total se quitan 243).
 - [x] Las variables 0/1 se definen con una condición explícita y la categoría de comparación está nombrada (soltera).
 - [x] Logit y probit se estiman con la misma muestra.
 
@@ -37,7 +38,8 @@ Lista de reproducibilidad del curso, recorrida. `[x]` = comprobado. `[ ]` = lo d
 
 ## 6. Signos y magnitudes
 
-- [x] Los signos esperados están en la ficha y se comparan con los estimados. El de `hijos_nv` no coincide y se discute.
+- [x] Los signos esperados están en la ficha y se comparan con los estimados. El de `hijos_nv` no coincide y además no es
+      estable; se discute con el DAG.
 - [x] Las magnitudes son razonables: probabilidades predichas entre 0.07 y 0.94.
 
 ## 7. Uso de inteligencia artificial

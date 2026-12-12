@@ -1,4 +1,4 @@
-,modelo principal,25 a 44 años,con efectos fijos de entidad,sin estado conyugal
-hijos_nv,0.3026,0.6005,0.2859,-1.4599
-ninos_0_5,-5.6096,-6.4915,-5.558,-7.0492
-ninos_6_11,-2.7242,-2.9827,-2.6568,-3.1374
+,modelo principal,25 a 44 años,con efectos fijos de entidad,sin estado conyugal,sin escolaridad
+hijos_nv,0.3026,0.6005,0.2859,-1.4599,-1.841
+ninos_0_5,-5.6096,-6.4915,-5.558,-7.0492,-5.7118
+ninos_6_11,-2.7242,-2.9827,-2.6568,-3.1374,-2.9545

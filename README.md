@@ -18,7 +18,7 @@ El trabajo es **descriptivo**: mide relaciones entre variables, no el efecto cau
 | Fuente | Encuesta Nacional de Ocupación y Empleo (ENOE) del Instituto Nacional de Estadística y Geografía (INEGI), tercer trimestre de 2026, tabla sociodemográfica. https://www.inegi.org.mx/programas/enoe/15ymas/ |
 | Archivo | `datos/enoe_sdemt_2026t3_columnas.csv.gz` (sólo las columnas que se usan) |
 | Unidad de observación | Mujer de 25 a 54 años |
-| Muestra | 88,410 mujeres; se quitan 243 con datos faltantes (escolaridad, estado conyugal o hijos). Quedan **88,167** |
+| Muestra | 88,410 mujeres; se quitan 243 con datos faltantes (230 en escolaridad, 14 en estado conyugal y 2 en hijos; algunas mujeres tienen más de uno). Quedan **88,167** |
 
 | Variable | Qué es |
 |---|---|
@@ -42,39 +42,41 @@ Logit y probit de `participa` sobre todas las variables de la tabla, estimados c
   parecidos, pero predice 240 «probabilidades» fuera del rango de 0 a 1 (la más alta, 1.08). Logit y probit siempre
   quedan entre 0 y 1 (aquí, entre 0.07 y 0.94).
 - **Errores estándar agrupados por unidad primaria de muestreo** (las zonas que sortea la encuesta): las mujeres de una
-  misma zona se parecen entre sí. Con el agrupamiento los errores son entre 1 % y 29 % mayores que los clásicos.
+  misma zona se parecen entre sí. Con el agrupamiento los errores son hasta 29 % mayores que los clásicos (en `rural`).
 - **Lo que se reporta:** el **efecto marginal promedio**, es decir, cuánto cambia la probabilidad de participar, en puntos
-  porcentuales, si una variable sube una unidad, promediado sobre todas las mujeres. No se usa el efecto en la media
-  (el de una mujer imaginaria con el promedio de todo), que aquí difiere 11.6 % del promedio.
-- **Pruebas de hipótesis:** si un hijo nacido vivo y un niño pequeño pesan igual, si un niño menor de 6 y uno de 6 a 11
-  pesan igual, y si las tres variables de hijos son conjuntamente cero.
+  porcentuales, si una variable sube una unidad, promediado sobre todas las mujeres. No se usa el efecto en la media,
+  que se calcula para una mujer imaginaria con el promedio de todo y aquí sale entre 11.5 % y 11.6 % más grande.
+- **Pruebas de hipótesis** (pruebas de Wald, con `t_test` y `f_test`): si un hijo nacido vivo y un niño pequeño pesan
+  igual, si un niño menor de 6 y uno de 6 a 11 pesan igual, y si las tres variables de hijos son conjuntamente cero.
 
 ## Identificación
 
 **Supuesto que haría falta para una lectura causal:** entre mujeres con la misma edad, escolaridad, estado conyugal y
-tipo de localidad, el número de hijos y de niños del hogar no está relacionado con ninguna otra cosa que también afecte
+tipo de localidad, el número de niños pequeños del hogar no está relacionado con ninguna otra cosa que también afecte
 su participación.
 
 **Por qué no se cumple: el DAG** (figura 4 y sección 2.11 del cuaderno, con la notación de las notas del curso).
 Las rutas traseras entre los niños pequeños y la participación son:
 
-- **por los controles observados** (edad, escolaridad, estado conyugal, rural, entidad): **cerradas**, porque el modelo
-  controla por ellos;
+- **por los controles observados** (edad, escolaridad, estado conyugal, rural): **cerradas**, porque el modelo controla por
+  ellos (la entidad se cierra en la variante con efectos fijos);
 - **por los hijos nacidos vivos**: **cerrada**, porque también están en el modelo;
 - **por variables no observadas** (planes laborales, ingreso de la pareja, ayuda para cuidar): **abierta**, porque no
   están en los datos. Aquí entra también la decisión al revés: quien planea trabajar puede tener menos hijos; en un DAG
   eso se representa con esa causa común previa y no con una flecha de regreso.
 
-Como queda una ruta trasera abierta, la relación no se puede leer como causal. El DAG también muestra una **ruta
-indirecta**, hijos → niños pequeños → participa, que explica por qué el efecto de los hijos nacidos vivos cambia al agregar
-los niños del hogar. La variable más discutible es el **estado conyugal**: puede ser causa común (influye en tener hijos y
-en trabajar) o, en parte, consecuencia de tener hijos; en ese caso no debería controlarse.
+Como queda una ruta trasera abierta, la relación no se puede leer como causal.
 
-**Evidencia que sí se ofrece:** la relación con los niños pequeños se mantiene al cambiar el modelo y la muestra. Un niño
-menor de 6 años se asocia con −5.61 puntos en el modelo principal, −5.56 al comparar sólo mujeres de la misma entidad
-(efectos fijos de entidad), −6.49 con mujeres de 25 a 44 años, −7.05 sin estado conyugal y −5.90 con mínimos
-cuadrados. Eso descarta que el resultado venga de la forma del modelo, de diferencias entre entidades o de cómo se trate
-el estado conyugal, pero no descarta las variables no observadas.
+**Los hijos nacidos vivos no se pueden interpretar.** Según el DAG, para ellos los niños del hogar son a la vez mediador
+(hijos → niños → participa) y **colisionador** (hijos → niños ← no observados): controlar por los niños quita una parte de
+la relación y, además, abre una ruta no causal. El estado conyugal y la escolaridad también pueden ser consecuencia de
+tener hijos. Por eso su coeficiente cambia de signo según lo que se controle.
+
+**Evidencia que sí se ofrece:** la relación con los niños pequeños es estable. Un niño menor de 6 años se asocia con
+−5.61 puntos en el modelo principal, −5.56 al comparar sólo mujeres de la misma entidad (efectos fijos de entidad), −6.49
+con mujeres de 25 a 44 años, −7.05 sin estado conyugal, −5.71 sin escolaridad y −5.90 con mínimos cuadrados: siempre
+negativo y de tamaño parecido. Eso indica que el resultado no se debe a la forma del modelo, a diferencias entre entidades
+ni a cómo se trate el estado conyugal o la escolaridad, pero no resuelve el problema de las variables no observadas.
 Por eso el trabajo es descriptivo y el texto habla de «relación», no de «efecto de tener hijos».
 
 ## Resultados
@@ -89,21 +91,22 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
 | Un año más de escolaridad | +2.17 (+2.08 a +2.26) | +2.16 |
 | Vivir en localidad rural | −8.74 (−9.84 a −7.65) | −8.83 |
 
-1. **Los niños pequeños del hogar son lo que más se relaciona con participar.** Cada niño menor de 6 años se asocia con
-   5.6 puntos porcentuales menos de probabilidad de participar. La probabilidad predicha baja de 64.8 % sin niños pequeños
-   a 59.1 % con uno, 53.2 % con dos y 47.2 % con tres (figura 2). Un niño de 6 a 11 años pesa la mitad (−2.7), y la prueba
-   de que pesan igual se rechaza (p-value menor que 0.001).
-2. **Los hijos nacidos vivos casi no importan cuando se toman en cuenta los niños del hogar.** Solos, cada hijo se asocia
-   con 0.78 puntos menos (−1.05 a −0.52). Al agregar los niños del hogar, el efecto pasa a +0.30, pequeño y de signo
-   contrario (figura 3). La prueba de que un hijo nacido vivo pesa lo mismo que un niño pequeño se rechaza (p-value menor que
-   0.001). Esperábamos un signo negativo, así que esta parte no coincide con lo esperado. Una posible explicación, que no
-   probamos, es que con los mismos niños pequeños en casa, tener más hijos significa tener hijos mayores, que pueden ayudar
-   en el cuidado. **Este resultado depende del estado conyugal:** si se quita del modelo, cada hijo nacido vivo se asocia con
-   1.46 puntos menos. Por eso se lee como una comparación entre mujeres con el mismo estado conyugal. El de los niños
-   pequeños, en cambio, no depende de eso (−7.05 sin estado conyugal).
-3. **Logit, probit y mínimos cuadrados dan casi lo mismo.** Los efectos difieren a lo más en 0.08 puntos porcentuales y las probabilidades predichas
-   son casi idénticas. Los coeficientes sí difieren, porque las dos curvas tienen distinta escala. Mínimos cuadrados da −5.90 para los niños
-   pequeños, pero predice probabilidades imposibles (sección «Modelo»).
+1. **Los niños pequeños del hogar son lo que se relaciona de forma clara con participar.** Cada niño menor de 6 años se
+   asocia con 5.6 puntos porcentuales menos de probabilidad de participar (intervalo de 5.0 a 6.2). La probabilidad
+   predicha baja de 64.8 % sin niños pequeños a 59.1 % con uno, 53.2 % con dos y 47.2 % con tres (figura 2; el caso de
+   tres es una extrapolación, porque sólo 393 mujeres viven con tres o más). Un niño de 6 a 11 años pesa la mitad (−2.7),
+   y la prueba de que pesan igual se rechaza (p-value menor que 0.001). El resultado se mantiene en todas las variantes,
+   entre −5.6 y −7.0 puntos.
+2. **La relación de los hijos nacidos vivos no es estable.** Solos, cada hijo se asocia con 0.78 puntos menos (−1.05 a
+   −0.52). Con los niños del hogar en el modelo, el coeficiente pasa a +0.30 (figura 3); sin estado conyugal, a −1.46; sin
+   escolaridad, a −1.84. Su signo depende de qué variables se incluyan, y el DAG explica por qué (sección «Identificación»).
+   Con estos datos no se puede decir cuánto se relaciona el número de hijos nacidos vivos con la participación. Esperábamos
+   un signo negativo en el modelo principal, así que tampoco coincide con lo esperado.
+3. **Logit y probit dan lo mismo; mínimos cuadrados, casi lo mismo.** Los efectos de logit y probit difieren a lo más en
+   0.08 puntos porcentuales y sus probabilidades predichas son casi idénticas. Los de mínimos cuadrados difieren hasta
+   0.69 puntos (en `rural`); para los niños pequeños da −5.90 (intervalo de −6.52 a −5.27), pero predice probabilidades
+   imposibles (sección «Modelo»). Los coeficientes de logit y probit sí difieren entre sí, porque las dos curvas tienen
+   distinta escala.
 
 ![Figura 1](resultados/fig1_participacion.png)
 ![Figura 2](resultados/fig2_probabilidad_predicha.png)
@@ -112,7 +115,7 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
 
 - **Figura 1:** tasa de participación según hijos nacidos vivos y según niños pequeños, sin tomar en cuenta otras variables.
 - **Figura 2:** probabilidad promedio de participar si todas las mujeres tuvieran 0, 1, 2 o 3 niños menores de 6 en el hogar.
-- **Figura 3:** efecto de un hijo nacido vivo más en el modelo sin y con los niños del hogar.
+- **Figura 3:** efecto de un hijo nacido vivo más en el modelo sin y con los niños del hogar: el coeficiente cambia de signo.
 - **Figura 4:** DAG del problema. Las flechas sólidas salen de variables observadas y las punteadas, de variables no observadas.
 
 ## Verificación
@@ -136,14 +139,14 @@ pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace codigo/proyecto.ipynb
 ```
 
-O abrir `codigo/proyecto.ipynb` en Jupyter y elegir *Kernel → Restart & Run All*. Tarda menos de un minuto y escribe en
+O abrir `codigo/proyecto.ipynb` en Jupyter y elegir *Kernel → Restart & Run All*. Tarda alrededor de un minuto y escribe en
 `resultados/`:
 
 - `fig1_participacion.png`, `fig2_probabilidad_predicha.png`, `fig3_efecto_hijos.png` y `fig4_dag.png`: las cuatro figuras;
 - `coeficientes_modelos.csv`: coeficientes y errores estándar de mínimos cuadrados, logit y probit (cuadro 3);
 - `efectos_marginales.csv`: efectos marginales promedio de logit y probit (cuadro 2, la tabla de «Resultados»);
 - `estabilidad.csv`: efectos de las variables de hijos en el modelo principal, con mujeres de 25 a 44 años, con
-  efectos fijos de entidad y sin estado conyugal;
+  efectos fijos de entidad, sin estado conyugal y sin escolaridad;
 - `verificaciones.csv`: resumen de las tres verificaciones.
 
 Los archivos `.csv` son tablas que se abren con Excel. Python 3.12, versiones
@@ -184,6 +187,8 @@ Lista de verificación de reproducibilidad: [`LISTA_VERIFICACION.md`](LISTA_VERI
 - Es descriptivo: no mide el efecto causal de los hijos.
 - Los modelos no usan el factor de expansión: los resultados describen a las mujeres de la muestra, no a todas las del país.
 - Los hijos nacidos vivos incluyen hijos adultos o que no viven con la mujer.
+- El resultado de los hijos nacidos vivos no es estable: cambia de signo según se controle o no por los niños del hogar,
+  el estado conyugal o la escolaridad. El de los niños pequeños es estable.
 - Los niños del hogar pueden no ser hijos de la mujer.
 - Participar no distingue entre trabajos de tiempo completo, parcial o informales.
 
