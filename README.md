@@ -25,7 +25,7 @@ El trabajo es **descriptivo**: mide asociaciones condicionales, no el efecto cau
 | Fuente | INEGI, Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más, microdatos del 3.er trimestre de 2026, tabla `SDEMT` (https://www.inegi.org.mx/programas/enoe/15ymas/) |
 | Archivo | `datos/enoe_sdemt_2026t3_columnas.csv.gz`: sólo las 21 columnas que se usan de la tabla completa. SHA-256: `a465d6c4cac5888b62fbd9a04360d2966e2ac80c5ba01bf5833cb936e9047620` |
 | Unidad de observación | Mujer residente de un hogar |
-| N | 412,008 filas en la tabla; 88,410 mujeres de 25 a 54 años, activas o no; **88,167 en los modelos** (20,572 UPM). Se descartan 243 por faltantes: escolaridad 230, estado conyugal 14, hijos nacidos vivos 2, con traslape (`resultados/muestra_faltantes.csv`) |
+| N | 412,008 filas en la tabla; 88,410 mujeres de 25 a 54 años, activas o no; **88,167 en los modelos** (20,572 UPM). Se descartan 243 por faltantes: escolaridad 230, estado conyugal 14, hijos nacidos vivos 2, con traslape (sección 1.4 del cuaderno) |
 | Periodo | julio a septiembre de 2026 |
 
 INEGI bloquea las descargas por script, así que el archivo completo no se versiona. `codigo/extraer_columnas.py`
@@ -50,7 +50,7 @@ jefe por hogar (125,044 hogares = 125,044 jefes) y que la suma de niños por hog
 tabla (24,618 de 0 a 5 años; 36,019 de 6 a 11).
 
 **Códigos verificados contra los datos.** El diccionario de INEGI no se pudo abrir desde el entorno de trabajo, así
-que los códigos se contrastaron en el cuaderno 01: `c_res == 2` son las personas que ya no residen (sus variables
+que los códigos se contrastaron en la parte 1 del cuaderno: `c_res == 2` son las personas que ya no residen (sus variables
 vienen vacías); `e_con == 6` tiene la edad media más baja (29.0) y la 4 la más alta (70.1); `n_hij` sólo existe para
 mujeres. `ur` no se usa porque no coincide con el tamaño de localidad (7,419 personas de localidades de menos de
 2,500 habitantes tienen `ur == 1`).
@@ -67,17 +67,17 @@ Logit y probit de `participa` sobre los regresores, con tres especificaciones y 
 
 Controles en las tres: `edad`, `edad2`, `escolaridad`, estado conyugal, `rural` y efectos fijos de entidad.
 
-- **Estimador:** máxima verosimilitud con `statsmodels` (`Logit` y `Probit`), sin factor de expansión, como en `Clase_05`.
+- **Estimador:** máxima verosimilitud con `statsmodels` (`Logit` y `Probit`), sin factor de expansión.
   Los resultados describen a las mujeres de **esta muestra**, no a todas las de México (ver «Limitaciones»).
 - **Por qué logit/probit y no un modelo lineal de probabilidad:** la dependiente es binaria y la probabilidad
   ajustada llega a 0.97; el modelo lineal puede salirse de [0, 1] y es heterocedástico por construcción.
 - **Errores estándar agrupados por `upm`** (unidad primaria de muestreo, 20,572 grupos): es el nivel al que se
   selecciona la muestra y dentro del cual hay correlación entre mujeres. El error agrupado fue entre 1.01 y 1.22
   veces el clásico, y la diferencia se concentra en los regresores que varían entre conglomerados (`rural` 1.22,
-  `escolaridad` 1.08; `hijos_nv` 1.02, `ninos_0_5` 1.04; `resultados/ee_clasico_robusto_agrupado.csv`).
+  `escolaridad` 1.08; `hijos_nv` 1.02, `ninos_0_5` 1.04; sección 2.6 del cuaderno).
 - **Efecto marginal: AME**, en puntos porcentuales, calculado con `get_margeff(at="overall", dummy=True)`.
   No se usa el MEM: evalúa en una mujer promedio que no existe (0.29 niños menores de 6, 0.16 rural). En esta
-  muestra el MEM difirió del AME en 12.5 % en todas las variables continuas y de conteo (`resultados/ame_vs_mem.csv`);
+  muestra el MEM difirió del AME en 12.5 % en todas las variables continuas y de conteo (sección 2.7 del cuaderno);
   es el mismo factor en todas porque en un modelo de índice único cambia sólo la densidad. Para `hijos_nv`,
   `ninos_0_5`, `ninos_6_11` y `escolaridad` el AME es la derivada promediada; para `rural`, el cambio de 0 a 1.
   No se reporta el AME de `edad` (entra con su cuadrado) ni el de las indicadoras de estado conyugal (excluyentes,
@@ -105,8 +105,8 @@ Evidencia que se ofrece y su alcance: el resultado es estable entre logit y prob
 «Robustez»). Eso muestra que no depende de la forma del modelo, pero no identifica un efecto causal. Por eso el texto
 habla de «asociación» y «diferencia de probabilidad».
 
-**Signos esperados.** Se anotaron antes de correr los cuadernos finales, pero después de una exploración previa de los datos de mujeres (`FICHA_ESPECIFICACION.md`, secciones 6 y 8), así que no son predicciones a ciegas. Se
-comparan en `resultados/signos_esperados_vs_estimados.csv`: **coinciden 8 de 9**. El que falla es `hijos_nv`: se
+**Signos esperados.** Se anotaron antes de correr el cuaderno final, pero después de una exploración previa de los datos de mujeres (`FICHA_ESPECIFICACION.md`, secciones 6 y 8), así que no son predicciones a ciegas. Se
+comparan en la sección 2.5 del cuaderno: **coinciden 8 de 9**. El que falla es `hijos_nv`: se
 esperaba negativo y sale ligeramente positivo en la especificación C (ver «Resultados»). El signo esperado no se cambió.
 
 ## Resultados principales
@@ -126,7 +126,7 @@ Las tres especificaciones usan las mismas 88,167 mujeres.
 Por cada niño menor de 6 años en el hogar, la probabilidad de participar es **5.6 puntos porcentuales menor
 (−6.1 a −5.0)**, entre mujeres de la misma edad, escolaridad, estado conyugal, localidad y entidad, y con el mismo
 número de hijos nacidos vivos. La probabilidad media predicha baja de 64.8 % sin niños pequeños a 59.2 % con uno,
-53.3 % con dos y 47.3 % con tres (`resultados/prediccion_por_ninos.csv`, figura 3). Cada niño de 6 a 11 años se
+53.3 % con dos y 47.3 % con tres (sección 2.8 del cuaderno, figura 4). Cada niño de 6 a 11 años se
 asocia con 2.7 pp menos (−3.1 a −2.2), menos de la mitad que un niño menor de 6. Es una diferencia entre grupos
 comparables en lo observado, no lo que le pasaría a una mujer concreta si tuviera un hijo.
 
@@ -142,7 +142,7 @@ ayudar con el cuidado o aportar ingreso. Esa explicación no se probó.
 
 **3. Logit y probit dan los mismos AME.**
 La mayor diferencia entre ambos es **0.07 pp** (localidad rural), que equivale a 0.14 errores estándar. En
-`ninos_0_5` es 0.01 pp (`resultados/ame_logit_vs_probit.csv`). Los **coeficientes** sí cambian por la escala: el logit
+`ninos_0_5` es 0.01 pp (sección 2.4 del cuaderno). Los **coeficientes** sí cambian por la escala: el logit
 es 1.66 veces el probit (mediana de los coeficientes significativos; rango 1.64 a 1.73), en línea con la razón de
 desviaciones estándar de las dos distribuciones (π/√3 = 1.81). Los AME se pueden comparar entre modelos y los
 coeficientes no.
@@ -153,8 +153,16 @@ una probabilidad menor de participar que ser soltera (coeficiente logit −1.19,
 por el término cuadrático, se alcanza a los 40.3 años.
 
 ![Participación descriptiva](resultados/fig1_participacion_descriptiva.png)
-![AME](resultados/fig2_ame.png)
-![Probabilidad predicha](resultados/fig3_prediccion_por_ninos.png)
+![AME de la especificación C, logit y probit](resultados/fig2_ame_logit_probit.png)
+![AME de cada variable según la especificación](resultados/fig3_ame_por_especificacion.png)
+![Probabilidad predicha](resultados/fig4_prediccion_por_ninos.png)
+
+**Cómo leer las figuras.**
+
+- **Figura 1.** Tasa de participación de la muestra según el número de hijos nacidos vivos (izquierda) y de niños menores de 6 años en el hogar (derecha). Son comparaciones simples, sin controles: la participación baja con ambas medidas.
+- **Figura 2.** Cada punto es un AME (el cambio en la probabilidad de participar, en puntos porcentuales) y la línea es su intervalo de confianza al 95 %. Si la línea cruza el 0, el efecto no se distingue de cero. Los círculos son el logit y los cuadrados el probit: casi se empalman, que es la respuesta a la pregunta secundaria.
+- **Figura 3.** Muestra qué pasa con cada variable según lo que incluye el modelo (gris: sólo hijos nacidos vivos; verde: sólo niños del hogar; azul: las tres). Lo importante es la fila de arriba: el efecto negativo de los hijos nacidos vivos cuando va solo (gris) desaparece cuando se agregan los niños del hogar (azul).
+- **Figura 4.** Probabilidad media predicha de participar si todas las mujeres de la muestra tuvieran 0, 1, 2 o 3 niños menores de 6 años en el hogar, dejando el resto como está.
 
 ### Robustez (`resultados/robustez.csv`)
 
@@ -172,8 +180,8 @@ depende de la variante.
 
 ## Verificación
 
-Se hicieron las tres clases de verificación de `Clase_15/04_Verificar_resultados`. Todas pasan y el cuaderno 02
-falla si alguna no pasa (`resultados/verificaciones.csv`).
+Se hicieron tres tipos de verificación (parte 3 del cuaderno). Todas pasan y el cuaderno se detiene con un error
+si alguna no pasa (`resultados/verificaciones.csv`).
 
 **V1. Número publicado.** La tasa de participación y la PEA calculadas con los microdatos coinciden con el boletín de
 INEGI del 25 de noviembre de 2026 (tolerancia: el redondeo de la cifra publicada, ±0.05):
@@ -187,10 +195,10 @@ INEGI del 25 de noviembre de 2026 (tolerancia: el redondeo de la cifra publicada
 Con la edad topada en 97 la PEA total sale 61.94 y queda fuera del redondeo; con «98 y más» incluido, como lo hace
 INEGI, sale 61.96.
 
-**V2. Dos implementaciones que coinciden** (`resultados/verif_ame_dos_vias.csv`):
+**V2. Dos implementaciones que coinciden** (secciones V2a y V2b del cuaderno):
 - `Logit`/`Probit` contra un GLM binomial de `statsmodels` (dos rutinas de estimación distintas): coeficientes con
   diferencia máxima **2.8e−14** y errores agrupados con diferencia relativa de **2.4e−12**.
-- AME de `get_margeff` contra el cálculo directo con `predict` sobre datos modificados, el método de `Clase_05`:
+- AME de `get_margeff` contra el cálculo directo con `predict` sobre datos modificados:
   diferencia máxima **2.0e−12** (derivada numérica, variables continuas y de conteo) y **8.6e−16** (cambio de 0 a 1 en
   `rural`). Es el mismo objeto matemático calculado por dos caminos de código, así que la diferencia es de
   redondeo de la máquina.
@@ -207,36 +215,36 @@ cd Econometr-a-Proyecto
 python -m venv .venv
 source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python codigo/ejecutar_cuadernos.py
+jupyter nbconvert --to notebook --execute --inplace codigo/proyecto.ipynb
 ```
 
-`ejecutar_cuadernos.py` ejecuta, en este orden y de principio a fin (equivale a *Restart & Run All*):
+Ese comando ejecuta `codigo/proyecto.ipynb` de principio a fin (equivale a abrirlo en Jupyter y elegir *Kernel → Restart & Run All*) y escribe las figuras y los cuadros principales en `resultados/`. El cuaderno tiene tres partes:
 
-1. `codigo/01_datos_y_descriptivos.ipynb`: contrasta los códigos, cuenta los niños por hogar, verifica contra el
-   boletín de INEGI (V1), arma la muestra y los descriptivos.
-2. `codigo/02_estimacion_y_verificacion.ipynb`: logit y probit, AME, comparación logit/probit, signos, errores
-   estándar, AME contra MEM, probabilidad predicha, robustez y verificaciones V2 y V3.
+1. **Datos y descriptivos:** contrasta los códigos, cuenta los niños por hogar, verifica contra el boletín de INEGI (V1), arma la muestra y los descriptivos.
+2. **Estimación:** logit y probit, AME, comparación logit/probit, signos, errores estándar, AME contra MEM, probabilidad predicha y robustez.
+3. **Verificación:** V2 y V3.
 
-El módulo `codigo/enoe.py` tiene la lectura, los filtros y la construcción de variables. Los cuadros y figuras se
-escriben en `resultados/`.
+El módulo `codigo/enoe.py` tiene la lectura, los filtros y la construcción de variables.
+
+**Qué hay en `resultados/`:** las cuatro figuras (`fig1` a `fig4`) y cuatro cuadros (`coeficientes.csv`, `ame.csv`, `robustez.csv` y `verificaciones.csv`). Los demás cuadros se ven en el cuaderno ejecutado. Los `.csv` son tablas de texto que se abren con Excel.
 
 **Paso opcional:** `python codigo/extraer_columnas.py` regenera `datos/enoe_sdemt_2026t3_columnas.csv.gz` desde el ZIP
 completo de INEGI, que debe bajarse a mano de https://www.inegi.org.mx/programas/enoe/15ymas/ (Microdatos, 2026,
 trimestre 3, CSV) y guardarse como `datos/crudo/enoe_2026_trim3_csv.zip`. No hace falta para reproducir los resultados.
 
 **Entorno:** Python 3.12.13, versiones exactas en `requirements.txt`. **Semilla:** no hay aleatoriedad en el proyecto,
-así que no se necesita. **Tiempo de ejecución:** unos 2 minutos.
+así que no se necesita. **Tiempo de ejecución:** entre 1 y 2 minutos.
 
 ## Declaración del uso de inteligencia artificial
 
 Se usó un asistente de IA (Kiro) para: buscar y leer la guía, la rúbrica y los materiales del curso (incluidos los
 cuadernos `Clase_05` y `Clase_15`, que se tomaron como modelo de estilo y de verificación) y el boletín de INEGI;
-escribir el código (`codigo/*.py` y los cuadernos); depurarlo (detectó, por ejemplo, que la llave de hogar sin
+escribir el código (`codigo/*.py` y el cuaderno); depurarlo (detectó, por ejemplo, que la llave de hogar sin
 `n_pro_viv` junta hogares distintos, que `ur` no coincide con el tamaño de localidad y que una versión intermedia no
 excluía el código 99 de escolaridad); y redactar la ficha y este README.
 
 - **Ningún número sale de un modelo generativo.** Todas las cifras de este documento se leyeron de las salidas del
-  código en `resultados/` y de los cuadernos ejecutados.
+  código en `resultados/` y del cuaderno ejecutado.
 - **Referencias:** sólo hay documentos de INEGI y materiales del repositorio del curso, y el asistente los abrió y
   leyó. No se cita bibliografía académica.
 - **Decisiones del equipo:** reducir el alcance a mujeres, usar el estilo de código del profesor y no usar factores
@@ -252,9 +260,9 @@ Lista de verificación de `05_Reproducibilidad/lista_de_verificacion.md`: **reco
 
 | Integrante | Qué hizo |
 |---|---|
-| Rojas Irineo Alejandro | **Datos.** `extraer_columnas.py`, `enoe.py` y cuaderno 01: contraste de los códigos con los datos, conteo de niños por hogar y sus identidades, verificación V1 contra el boletín de INEGI y descriptivos. Escribe «Datos» y «Limitaciones». |
-| Guzmán Alvarez Michelle | **Estimación e interpretación.** Cuaderno 02, secciones 1 a 9: logit y probit, AME, comparación logit/probit, AME contra MEM, probabilidad predicha y robustez. Escribe «Modelo y estimador» y «Resultados principales». |
-| López Morales Ricardo Enrique | **Identificación, verificación y reproducibilidad.** Verificaciones V2 y V3 del cuaderno 02, `ejecutar_cuadernos.py`, `requirements.txt`, prueba de copia limpia, lista de verificación y entrega. Escribe «Estrategia de identificación», «Verificación» y «Cómo reproducir». |
+| Rojas Irineo Alejandro | **Datos.** `extraer_columnas.py`, `enoe.py` y la parte 1 del cuaderno: contraste de los códigos con los datos, conteo de niños por hogar y sus identidades, verificación V1 contra el boletín de INEGI y descriptivos. Escribe «Datos» y «Limitaciones». |
+| Guzmán Alvarez Michelle | **Estimación e interpretación.** Parte 2 del cuaderno: logit y probit, AME, comparación logit/probit, AME contra MEM, probabilidad predicha y robustez. Escribe «Modelo y estimador» y «Resultados principales». |
+| López Morales Ricardo Enrique | **Identificación, verificación y reproducibilidad.** Parte 3 del cuaderno (verificaciones V2 y V3), `requirements.txt`, prueba de copia limpia, lista de verificación y entrega. Escribe «Estrategia de identificación», «Verificación» y «Cómo reproducir». |
 | Los tres | Redactar la ficha (incluidos los signos esperados), revisar el código de los otros dos y poder explicar cada línea del proyecto. |
 
 **Cómo leer esta tabla.** El código y el primer borrador de los textos se generaron con asistencia de IA (ver la

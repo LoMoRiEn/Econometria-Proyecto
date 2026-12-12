@@ -3,7 +3,7 @@
 Formato de `Clase_15_CodigoAsistidoPorIA/01_Escribir_con_especificacion/ficha_especificacion.md`.
 Esta versión se escribió para el enfoque en mujeres, **después de una exploración previa de los datos**: la versión
 original (hombres y mujeres; commit `3f67bf8` del repositorio) sí se redactó antes de estimar cualquier modelo. Los signos
-esperados (sección 6) se anotaron antes de correr los cuadernos finales, pero no son predicciones a ciegas. La sección 8
+esperados (sección 6) se anotaron antes de correr el cuaderno final, pero no son predicciones a ciegas. La sección 8
 dice qué se sabía de antemano y qué cambió después.
 
 ---
@@ -31,7 +31,7 @@ El trabajo es **descriptivo**: mide asociaciones condicionales, no el efecto cau
 
 1. `r_def == 0`: entrevista completa.
 2. `c_res` distinto de 2: se descartan las personas que ya no residen en el hogar (todas sus variables vienen vacías;
-   se comprueba en el cuaderno 01 porque el diccionario de INEGI no se pudo abrir).
+   se comprueba en la parte 1 del cuaderno porque el diccionario de INEGI no se pudo abrir).
 3. `sex == 2`, `25 <= eda <= 54` y `clase1` en {1, 2}.
 4. Para la verificación contra el boletín de INEGI (población de 15 a 98 años, ambos sexos) se usa el factor de
    expansión `fac_tri`; 98 es «98 y más», como lo publica INEGI.
@@ -73,7 +73,7 @@ Todas con los mismos controles (`edad`, `edad2`, `escolaridad`, `casada`, `union
 efectos fijos de entidad) y **la misma muestra** (sin faltantes en ninguna variable), para que las diferencias entre
 especificaciones no vengan de observaciones distintas.
 
-- **Estimador:** máxima verosimilitud, sin factor de expansión (el profesor no los usa en `Clase_05`). Los resultados
+- **Estimador:** máxima verosimilitud, sin factor de expansión (se usa el modelo sin ponderar). Los resultados
   describen a las mujeres de la muestra, no a todas las mujeres de México. Se muestra una variante con pesos como robustez.
 - **Por qué logit/probit y no un modelo lineal de probabilidad:** la dependiente es binaria y el modelo lineal puede
   predecir fuera de [0, 1] y es heterocedástico por construcción.
@@ -103,8 +103,7 @@ especificaciones no vengan de observaciones distintas.
 1. **Número publicado.** Tasa de participación y PEA (total, mujeres, hombres) contra el boletín de INEGI del 25 de
    noviembre de 2026: 59.0 %, 45.9 %, 73.9 % y 62.0, 25.6, 36.3 millones. Tolerancia: el redondeo (0.05).
 2. **Dos implementaciones.** (a) `Logit`/`Probit` contra un GLM binomial de `statsmodels`: coeficientes y errores
-   agrupados. (b) El AME de `get_margeff` contra el cálculo directo con `predict` sobre datos modificados, que es el
-   método de `Clase_05`.
+   agrupados. (b) El AME de `get_margeff` contra el cálculo directo con `predict` sobre datos modificados.
 3. **Identidades.** Score igual a cero en todos los regresores; en el logit, tasa predicha igual a la observada;
    probabilidades en (0, 1); regresores de rango completo; identidades de la construcción de hogares.
 
@@ -145,7 +144,7 @@ Predicción sobre logit y probit: los coeficientes del logit serán cercanos a 1
 2. **El signo esperado de `hijos_nv` (negativo) no se cumple en la especificación C**, que da un valor ligeramente
    positivo. Se reporta tal cual, no se cambió el signo esperado después de ver el resultado.
 3. **`rural` en lugar de `urbano`.** Se definió con `t_loc_tri` porque `ur` no coincide con el tamaño de localidad
-   (cuaderno 01). La decisión se tomó por la validez de la definición, después de una primera corrida.
+   (parte 1 del cuaderno). La decisión se tomó por la validez de la definición, después de una primera corrida.
 4. **Universo de la verificación:** edad hasta 98 en lugar de 97, porque el boletín de INEGI incluye «98 y más».
 5. **Un error corregido durante el trabajo:** una versión intermedia de `enoe.py` no excluía el código 99 de
    escolaridad (se habría tratado como 99 años de estudio). Se corrigió antes de reportar resultados.

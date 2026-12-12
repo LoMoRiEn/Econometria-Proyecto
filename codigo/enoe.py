@@ -12,7 +12,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 DATOS = RAIZ / "datos" / "enoe_sdemt_2026t3_columnas.csv.gz"
-RESULTADOS = RAIZ / "resultados"
+RESULTADOS = RAIZ / "resultados"      # aquí se guardan las figuras y los cuadros principales
 
 # ---------------------------------------------------------------------------
 # Códigos de la tabla SDEMT. El diccionario de INEGI no se pudo abrir desde el
@@ -58,6 +58,8 @@ def agregar_ninos_hogar(r: pd.DataFrame) -> pd.DataFrame:
     r = r.copy()
     r["_0_5"] = (r["eda"] < 6).astype(int)
     r["_6_11"] = r["eda"].between(6, 11).astype(int)
+    # groupby(...).transform("sum") suma dentro de cada hogar y repite el total en TODAS las filas
+    # de ese hogar. Así cada persona recibe el número de niños de su propio hogar.
     por_hogar = r.groupby(LLAVE_HOGAR)
     r["ninos_0_5"] = por_hogar["_0_5"].transform("sum")
     r["ninos_6_11"] = por_hogar["_6_11"].transform("sum")
