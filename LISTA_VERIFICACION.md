@@ -45,7 +45,7 @@ Formato de `Clase_15_CodigoAsistidoPorIA/05_Reproducibilidad/lista_de_verificaci
 
 ## 6. Los signos y las magnitudes tienen sentido
 
-- [x] **Antes de estimar los modelos finales** se anotaron los signos esperados (ficha, sección 6) y se compararon (`resultados/signos_esperados_vs_estimados.csv`): coinciden 8 de 9.
+- [x] Los signos esperados se anotaron en la ficha (sección 6) antes de correr los cuadernos finales, **pero después de una exploración previa de los datos de mujeres**, y se compararon (`resultados/signos_esperados_vs_estimados.csv`): coinciden 8 de 9. La ficha lo declara (encabezado y sección 8).
 - [x] El signo que no coincide (`hijos_nv`, esperado negativo, estimado ligeramente positivo en C) se reporta y se discute en el README, sin cambiar el signo esperado.
 - [x] Las magnitudes son plausibles: AME entre −9 y +2 pp, probabilidades ajustadas entre 0.043 y 0.969, ningún valor fuera de rango.
 - [x] La ficha declara que la expectativa de que los niños pequeños absorban el efecto de `hijos_nv` vino de una exploración previa de los datos, y no es una predicción hecha antes de verlos (sección 8).

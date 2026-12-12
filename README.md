@@ -4,7 +4,7 @@
 
 **Equipo:** Rojas Irineo Alejandro, Guzmán Alvarez Michelle, López Morales Ricardo Enrique
 
-Archivos del proyecto: [`FICHA_ESPECIFICACION.md`](FICHA_ESPECIFICACION.md) (escrita antes de estimar),
+Archivos del proyecto: [`FICHA_ESPECIFICACION.md`](FICHA_ESPECIFICACION.md) (la primera versión se escribió antes de estimar; la actual se reescribió para el enfoque en mujeres, ver su sección 8),
 [`LISTA_VERIFICACION.md`](LISTA_VERIFICACION.md) (lista de reproducibilidad recorrida), `codigo/` y `resultados/`.
 
 ---
@@ -105,7 +105,7 @@ Evidencia que se ofrece y su alcance: el resultado es estable entre logit y prob
 «Robustez»). Eso muestra que no depende de la forma del modelo, pero no identifica un efecto causal. Por eso el texto
 habla de «asociación» y «diferencia de probabilidad».
 
-**Signos esperados.** Se anotaron antes de estimar los modelos finales (`FICHA_ESPECIFICACION.md`, sección 6) y se
+**Signos esperados.** Se anotaron antes de correr los cuadernos finales, pero después de una exploración previa de los datos de mujeres (`FICHA_ESPECIFICACION.md`, secciones 6 y 8), así que no son predicciones a ciegas. Se
 comparan en `resultados/signos_esperados_vs_estimados.csv`: **coinciden 8 de 9**. El que falla es `hijos_nv`: se
 esperaba negativo y sale ligeramente positivo en la especificación C (ver «Resultados»). El signo esperado no se cambió.
 
@@ -255,7 +255,7 @@ Lista de verificación de `05_Reproducibilidad/lista_de_verificacion.md`: **reco
 | Rojas Irineo Alejandro | **Datos.** `extraer_columnas.py`, `enoe.py` y cuaderno 01: contraste de los códigos con los datos, conteo de niños por hogar y sus identidades, verificación V1 contra el boletín de INEGI y descriptivos. Escribe «Datos» y «Limitaciones». |
 | Guzmán Alvarez Michelle | **Estimación e interpretación.** Cuaderno 02, secciones 1 a 9: logit y probit, AME, comparación logit/probit, AME contra MEM, probabilidad predicha y robustez. Escribe «Modelo y estimador» y «Resultados principales». |
 | López Morales Ricardo Enrique | **Identificación, verificación y reproducibilidad.** Verificaciones V2 y V3 del cuaderno 02, `ejecutar_cuadernos.py`, `requirements.txt`, prueba de copia limpia, lista de verificación y entrega. Escribe «Estrategia de identificación», «Verificación» y «Cómo reproducir». |
-| Los tres | Redactar la ficha (signos esperados, antes de estimar), revisar el código de los otros dos y poder explicar cada línea del proyecto. |
+| Los tres | Redactar la ficha (incluidos los signos esperados), revisar el código de los otros dos y poder explicar cada línea del proyecto. |
 
 **Cómo leer esta tabla.** El código y el primer borrador de los textos se generaron con asistencia de IA (ver la
 declaración). Lo que se asigna es la **responsabilidad de revisar, ejecutar, entender y defender** cada parte, y de

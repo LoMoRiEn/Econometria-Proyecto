@@ -1,8 +1,10 @@
 # Ficha de especificación
 
 Formato de `Clase_15_CodigoAsistidoPorIA/01_Escribir_con_especificacion/ficha_especificacion.md`.
-Los signos esperados (sección 6) se anotaron antes de estimar los modelos finales. La sección 8 dice qué se sabía
-de antemano y qué cambió después.
+Esta versión se escribió para el enfoque en mujeres, **después de una exploración previa de los datos**: la versión
+original (hombres y mujeres; commit `3f67bf8` del repositorio) sí se redactó antes de estimar cualquier modelo. Los signos
+esperados (sección 6) se anotaron antes de correr los cuadernos finales, pero no son predicciones a ciegas. La sección 8
+dice qué se sabía de antemano y qué cambió después.
 
 ---
 
