@@ -141,10 +141,21 @@ descarga a mano de la página de la encuesta.
 
 ## Uso de inteligencia artificial
 
-Se usó un asistente de inteligencia artificial (Kiro) para escribir el código del cuaderno, depurarlo y redactar los
-documentos. Ningún número viene del asistente: todas las cifras salen de ejecutar el cuaderno. Las referencias se abrieron y
-se verificaron. El equipo decidió la pregunta, el enfoque en mujeres y el nivel del análisis, y cada integrante debe poder
-explicar el código y los resultados. Lista de verificación de reproducibilidad: [`LISTA_VERIFICACION.md`](LISTA_VERIFICACION.md).
+**Decisiones del equipo.** El equipo eligió el tema (participación laboral y comparación de logit y probit), la encuesta
+(ENOE del INEGI) y el trimestre, y decidió enfocar el trabajo sólo en mujeres comparando hijos nacidos vivos con niños
+pequeños del hogar. También definió el nivel del análisis: usar sólo las herramientas vistas en el curso, explicar cada
+variable y cada resultado, y evitar siglas. Cuando una versión era demasiado compleja o poco clara, el equipo pidió
+simplificarla.
+
+**En qué se usó el asistente (Kiro).** Para escribir y depurar el código del cuaderno siguiendo esas decisiones, revisar
+la documentación de las variables de la encuesta, redactar los textos explicativos y los documentos del repositorio, y
+proponer las comprobaciones de verificación.
+
+**Verificación.** Ningún número viene del asistente: todas las cifras salen de ejecutar el cuaderno, y el propio cuaderno
+compara sus resultados contra las cifras publicadas por el INEGI y contra cálculos hechos a mano. Las referencias se
+abrieron y se verificaron. Cada integrante revisó el código y puede explicar cada parte.
+
+Lista de verificación de reproducibilidad: [`LISTA_VERIFICACION.md`](LISTA_VERIFICACION.md).
 
 ## Contribuciones
 
