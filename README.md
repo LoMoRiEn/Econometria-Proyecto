@@ -83,10 +83,10 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
 1. **Los niños pequeños del hogar son lo que más se relaciona con participar.** Cada niño menor de 6 años se asocia con
    5.6 puntos porcentuales menos de probabilidad de participar. La probabilidad predicha baja de 64.8 % sin niños pequeños
    a 59.1 % con uno, 53.2 % con dos y 47.2 % con tres (figura 2). Un niño de 6 a 11 años pesa la mitad (−2.7), y la prueba
-   de que pesan igual se rechaza (valor p menor que 0.001).
+   de que pesan igual se rechaza (p-value menor que 0.001).
 2. **Los hijos nacidos vivos casi no importan cuando se toman en cuenta los niños del hogar.** Solos, cada hijo se asocia
    con 0.78 puntos menos (−1.05 a −0.52). Al agregar los niños del hogar, el efecto pasa a +0.30, pequeño y de signo
-   contrario (figura 3). La prueba de que un hijo nacido vivo pesa lo mismo que un niño pequeño se rechaza (valor p menor que
+   contrario (figura 3). La prueba de que un hijo nacido vivo pesa lo mismo que un niño pequeño se rechaza (p-value menor que
    0.001). Esperábamos un signo negativo, así que esta parte no coincide con lo esperado. Una posible explicación, que no
    probamos, es que con los mismos niños pequeños en casa, tener más hijos significa tener hijos mayores, que pueden ayudar
    en el cuidado.
@@ -124,7 +124,16 @@ jupyter nbconvert --to notebook --execute --inplace codigo/proyecto.ipynb
 ```
 
 O abrir `codigo/proyecto.ipynb` en Jupyter y elegir *Kernel → Restart & Run All*. Tarda menos de un minuto y escribe en
-`resultados/` las tres figuras y dos cuadros (`efectos_marginales.csv` y `verificaciones.csv`). Python 3.12, versiones
+`resultados/`:
+
+- `fig1_participacion.png`, `fig2_probabilidad_predicha.png` y `fig3_efecto_hijos.png`: las tres figuras;
+- `coeficientes_modelos.csv`: coeficientes y errores estándar de mínimos cuadrados, logit y probit (cuadro 3);
+- `efectos_marginales.csv`: efectos marginales promedio de logit y probit (cuadro 2, la tabla de «Resultados»);
+- `estabilidad.csv`: efectos de las variables de hijos en el modelo principal, con mujeres de 25 a 44 años y con
+  efectos fijos de entidad;
+- `verificaciones.csv`: resumen de las tres verificaciones.
+
+Los archivos `.csv` son tablas que se abren con Excel. Python 3.12, versiones
 exactas en `requirements.txt`. No hay procesos aleatorios, así que no se necesita semilla.
 
 `codigo/extraer_columnas.py` es opcional: regenera el archivo de `datos/` a partir del archivo completo del INEGI, que se
