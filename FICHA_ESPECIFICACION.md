@@ -42,7 +42,9 @@ Un hogar se identifica con `cd_a, cve_ent, con, v_sel, n_pro_viv, n_hog, h_mud`.
 - **Pruebas:** `hijos_nv = ninos_0_5`; `ninos_0_5 = ninos_6_11`; prueba conjunta de las tres variables de hijos igual a cero.
 - **Comparaciones:** logit contra probit y contra mínimos cuadrados (modelo lineal de probabilidad), contando cuántas
   predicciones caen fuera de 0 a 1; modelo con y sin las variables de niños del hogar.
-- **Estabilidad:** el mismo logit con mujeres de 25 a 44 años y con efectos fijos de entidad.
+- **Estabilidad:** el mismo logit con mujeres de 25 a 44 años, con efectos fijos de entidad y sin estado conyugal.
+- **Identificación:** un DAG (notación de las notas del curso, sección 1.9) con las rutas traseras cerradas por los
+  controles y la ruta abierta por variables no observadas.
 - **Edad:** efecto total de un año más, combinando `edad` y `edad2`.
 - **Probabilidad predicha** con 0, 1, 2 y 3 niños menores de 6.
 - **Verificación:** tasa de participación contra el boletín del INEGI; efectos marginales calculados a mano;

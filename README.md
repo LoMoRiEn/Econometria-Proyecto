@@ -55,17 +55,26 @@ Logit y probit de `participa` sobre todas las variables de la tabla, estimados c
 tipo de localidad, el número de hijos y de niños del hogar no está relacionado con ninguna otra cosa que también afecte
 su participación.
 
-**Por qué no se cumple** (diagrama en la sección 2.11 del cuaderno):
+**Por qué no se cumple: el DAG** (figura 4 y sección 2.11 del cuaderno, con la notación de las notas del curso).
+Las rutas traseras entre los niños pequeños y la participación son:
 
-- **Variables no observadas** que influyen a la vez en tener hijos y en trabajar: ingreso de la pareja, acceso a
-  guarderías, abuelas u otras personas que cuiden, preferencias de cada mujer.
-- **Decisión al revés:** las mujeres que planean trabajar pueden tener menos hijos o tenerlos más tarde.
-- Es una sola encuesta en un momento del tiempo.
+- **por los controles observados** (edad, escolaridad, estado conyugal, rural, entidad): **cerradas**, porque el modelo
+  controla por ellos;
+- **por los hijos nacidos vivos**: **cerrada**, porque también están en el modelo;
+- **por variables no observadas** (planes laborales, ingreso de la pareja, ayuda para cuidar): **abierta**, porque no
+  están en los datos. Aquí entra también la decisión al revés: quien planea trabajar puede tener menos hijos; en un DAG
+  eso se representa con esa causa común previa y no con una flecha de regreso.
+
+Como queda una ruta trasera abierta, la relación no se puede leer como causal. El DAG también muestra una **ruta
+indirecta**, hijos → niños pequeños → participa, que explica por qué el efecto de los hijos nacidos vivos cambia al agregar
+los niños del hogar. La variable más discutible es el **estado conyugal**: puede ser causa común (influye en tener hijos y
+en trabajar) o, en parte, consecuencia de tener hijos; en ese caso no debería controlarse.
 
 **Evidencia que sí se ofrece:** la relación con los niños pequeños se mantiene al cambiar el modelo y la muestra. Un niño
 menor de 6 años se asocia con −5.61 puntos en el modelo principal, −5.56 al comparar sólo mujeres de la misma entidad
-(efectos fijos de entidad), −6.49 con mujeres de 25 a 44 años y −5.90 con mínimos cuadrados. Eso descarta que el
-resultado venga de la forma del modelo o de diferencias entre entidades, pero no descarta las variables no observadas.
+(efectos fijos de entidad), −6.49 con mujeres de 25 a 44 años, −7.05 sin estado conyugal y −5.90 con mínimos
+cuadrados. Eso descarta que el resultado venga de la forma del modelo, de diferencias entre entidades o de cómo se trate
+el estado conyugal, pero no descarta las variables no observadas.
 Por eso el trabajo es descriptivo y el texto habla de «relación», no de «efecto de tener hijos».
 
 ## Resultados
@@ -89,7 +98,9 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
    contrario (figura 3). La prueba de que un hijo nacido vivo pesa lo mismo que un niño pequeño se rechaza (p-value menor que
    0.001). Esperábamos un signo negativo, así que esta parte no coincide con lo esperado. Una posible explicación, que no
    probamos, es que con los mismos niños pequeños en casa, tener más hijos significa tener hijos mayores, que pueden ayudar
-   en el cuidado.
+   en el cuidado. **Este resultado depende del estado conyugal:** si se quita del modelo, cada hijo nacido vivo se asocia con
+   1.46 puntos menos. Por eso se lee como una comparación entre mujeres con el mismo estado conyugal. El de los niños
+   pequeños, en cambio, no depende de eso (−7.05 sin estado conyugal).
 3. **Logit, probit y mínimos cuadrados dan casi lo mismo.** Los efectos difieren a lo más en 0.08 puntos porcentuales y las probabilidades predichas
    son casi idénticas. Los coeficientes sí difieren, porque las dos curvas tienen distinta escala. Mínimos cuadrados da −5.90 para los niños
    pequeños, pero predice probabilidades imposibles (sección «Modelo»).
@@ -97,10 +108,12 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
 ![Figura 1](resultados/fig1_participacion.png)
 ![Figura 2](resultados/fig2_probabilidad_predicha.png)
 ![Figura 3](resultados/fig3_efecto_hijos.png)
+![Figura 4](resultados/fig4_dag.png)
 
 - **Figura 1:** tasa de participación según hijos nacidos vivos y según niños pequeños, sin tomar en cuenta otras variables.
 - **Figura 2:** probabilidad promedio de participar si todas las mujeres tuvieran 0, 1, 2 o 3 niños menores de 6 en el hogar.
 - **Figura 3:** efecto de un hijo nacido vivo más en el modelo sin y con los niños del hogar.
+- **Figura 4:** DAG del problema. Las flechas sólidas salen de variables observadas y las punteadas, de variables no observadas.
 
 ## Verificación
 
@@ -126,11 +139,11 @@ jupyter nbconvert --to notebook --execute --inplace codigo/proyecto.ipynb
 O abrir `codigo/proyecto.ipynb` en Jupyter y elegir *Kernel → Restart & Run All*. Tarda menos de un minuto y escribe en
 `resultados/`:
 
-- `fig1_participacion.png`, `fig2_probabilidad_predicha.png` y `fig3_efecto_hijos.png`: las tres figuras;
+- `fig1_participacion.png`, `fig2_probabilidad_predicha.png`, `fig3_efecto_hijos.png` y `fig4_dag.png`: las cuatro figuras;
 - `coeficientes_modelos.csv`: coeficientes y errores estándar de mínimos cuadrados, logit y probit (cuadro 3);
 - `efectos_marginales.csv`: efectos marginales promedio de logit y probit (cuadro 2, la tabla de «Resultados»);
-- `estabilidad.csv`: efectos de las variables de hijos en el modelo principal, con mujeres de 25 a 44 años y con
-  efectos fijos de entidad;
+- `estabilidad.csv`: efectos de las variables de hijos en el modelo principal, con mujeres de 25 a 44 años, con
+  efectos fijos de entidad y sin estado conyugal;
 - `verificaciones.csv`: resumen de las tres verificaciones.
 
 Los archivos `.csv` son tablas que se abren con Excel. Python 3.12, versiones
