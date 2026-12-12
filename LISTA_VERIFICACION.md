@@ -26,6 +26,8 @@ Lista de reproducibilidad del curso, recorrida. `[x]` = comprobado. `[ ]` = lo d
 - [x] No se incluyen todas las categorías de estado conyugal junto con la constante.
 - [x] Errores estándar agrupados por unidad primaria de muestreo, comparados con los clásicos y los robustos.
 - [x] Se reporta el efecto marginal promedio y se dice por qué no el efecto en la media.
+- [x] Se compara con la alternativa obvia (mínimos cuadrados) y se muestra su limitación (predicciones fuera de 0 a 1).
+- [x] El efecto de la edad se calcula combinando `edad` y `edad2`, no por separado.
 
 ## 5. Hay verificación independiente
 

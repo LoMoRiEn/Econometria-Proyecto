@@ -40,7 +40,10 @@ Un hogar se identifica con `cd_a, cve_ent, con, v_sel, n_pro_viv, n_hog, h_mud`.
 - **Efectos:** efecto marginal promedio (`get_margeff(at='overall', dummy=True)`), en puntos porcentuales, con intervalo
   de confianza al 95 %. Se muestra también el efecto en la media, para ver la diferencia.
 - **Pruebas:** `hijos_nv = ninos_0_5`; `ninos_0_5 = ninos_6_11`; prueba conjunta de las tres variables de hijos igual a cero.
-- **Comparaciones:** logit contra probit; modelo con y sin las variables de niños del hogar.
+- **Comparaciones:** logit contra probit y contra mínimos cuadrados (modelo lineal de probabilidad), contando cuántas
+  predicciones caen fuera de 0 a 1; modelo con y sin las variables de niños del hogar.
+- **Estabilidad:** el mismo logit con mujeres de 25 a 44 años y con efectos fijos de entidad.
+- **Edad:** efecto total de un año más, combinando `edad` y `edad2`.
 - **Probabilidad predicha** con 0, 1, 2 y 3 niños menores de 6.
 - **Verificación:** tasa de participación contra el boletín del INEGI; efectos marginales calculados a mano;
   promedio de probabilidades predichas del logit igual a la proporción observada.

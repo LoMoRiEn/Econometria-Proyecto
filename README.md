@@ -37,8 +37,10 @@ tenga exactamente un jefe o jefa, lo que confirma que los hogares quedaron bien 
 
 Logit y probit de `participa` sobre todas las variables de la tabla, estimados con `statsmodels`.
 
-- **Por qué logit y probit:** la variable que se explica sólo vale 0 o 1, y estos modelos estiman una probabilidad que
-  siempre queda entre 0 y 1.
+- **Por qué logit y probit y no mínimos cuadrados:** la variable que se explica sólo vale 0 o 1. La alternativa obvia
+  es una regresión lineal por mínimos cuadrados (modelo lineal de probabilidad). La estimamos también: sus efectos son
+  parecidos, pero predice 240 «probabilidades» fuera del rango de 0 a 1 (la más alta, 1.08). Logit y probit siempre
+  quedan entre 0 y 1 (aquí, entre 0.07 y 0.94).
 - **Errores estándar agrupados por unidad primaria de muestreo** (las zonas que sortea la encuesta): las mujeres de una
   misma zona se parecen entre sí. Con el agrupamiento los errores son entre 1 % y 29 % mayores que los clásicos.
 - **Lo que se reporta:** el **efecto marginal promedio**, es decir, cuánto cambia la probabilidad de participar, en puntos
@@ -49,14 +51,22 @@ Logit y probit de `participa` sobre todas las variables de la tabla, estimados c
 
 ## Identificación
 
-No se identifica un efecto causal. Comparamos mujeres con la misma edad, escolaridad, estado conyugal y tipo de localidad
-que difieren en sus hijos o en los niños de su hogar. Esa comparación no es causal porque:
+**Supuesto que haría falta para una lectura causal:** entre mujeres con la misma edad, escolaridad, estado conyugal y
+tipo de localidad, el número de hijos y de niños del hogar no está relacionado con ninguna otra cosa que también afecte
+su participación.
 
-- las mujeres que planean trabajar pueden decidir tener hijos más tarde o tener menos;
-- faltan variables como el ingreso de la pareja o el acceso a guarderías;
-- es una sola encuesta en un momento del tiempo.
+**Por qué no se cumple** (diagrama en la sección 2.11 del cuaderno):
 
-Por eso el texto habla de «relación» y no de «efecto de tener hijos».
+- **Variables no observadas** que influyen a la vez en tener hijos y en trabajar: ingreso de la pareja, acceso a
+  guarderías, abuelas u otras personas que cuiden, preferencias de cada mujer.
+- **Decisión al revés:** las mujeres que planean trabajar pueden tener menos hijos o tenerlos más tarde.
+- Es una sola encuesta en un momento del tiempo.
+
+**Evidencia que sí se ofrece:** la relación con los niños pequeños se mantiene al cambiar el modelo y la muestra. Un niño
+menor de 6 años se asocia con −5.61 puntos en el modelo principal, −5.56 al comparar sólo mujeres de la misma entidad
+(efectos fijos de entidad), −6.49 con mujeres de 25 a 44 años y −5.90 con mínimos cuadrados. Eso descarta que el
+resultado venga de la forma del modelo o de diferencias entre entidades, pero no descarta las variables no observadas.
+Por eso el trabajo es descriptivo y el texto habla de «relación», no de «efecto de tener hijos».
 
 ## Resultados
 
@@ -80,8 +90,9 @@ Efectos marginales promedio del logit, en puntos porcentuales, con su intervalo 
    0.001). Esperábamos un signo negativo, así que esta parte no coincide con lo esperado. Una posible explicación, que no
    probamos, es que con los mismos niños pequeños en casa, tener más hijos significa tener hijos mayores, que pueden ayudar
    en el cuidado.
-3. **Logit y probit dan lo mismo.** Los efectos difieren a lo más en 0.08 puntos porcentuales y las probabilidades predichas
-   son casi idénticas. Los coeficientes sí difieren, porque las dos curvas tienen distinta escala.
+3. **Logit, probit y mínimos cuadrados dan casi lo mismo.** Los efectos difieren a lo más en 0.08 puntos porcentuales y las probabilidades predichas
+   son casi idénticas. Los coeficientes sí difieren, porque las dos curvas tienen distinta escala. Mínimos cuadrados da −5.90 para los niños
+   pequeños, pero predice probabilidades imposibles (sección «Modelo»).
 
 ![Figura 1](resultados/fig1_participacion.png)
 ![Figura 2](resultados/fig2_probabilidad_predicha.png)
