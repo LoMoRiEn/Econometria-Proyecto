@@ -1,11 +1,4 @@
-tipo,verificacion,resultado,tolerancia,pasa
-V1 número publicado,"tasa de participación y PEA (total, mujeres, hombres) contra el boletín de INEGI 3T 2026",diferencia máxima 0.037,0.05,True
-V2 dos implementaciones,coeficientes: Logit/Probit contra GLM binomial,diferencia máxima 2.80e-14,1e-6,True
-V2 dos implementaciones,errores estándar agrupados: Logit/Probit contra GLM binomial,diferencia relativa máxima 2.38e-12,1e-3,True
-V2 dos implementaciones,AME de get_margeff contra derivada numérica con predict (logit y probit),diferencia máxima 2.02e-12,1e-06,True
-V2 dos implementaciones,AME de get_margeff contra diferencia exacta con predict (logit y probit),diferencia máxima 8.60e-16,1e-10,True
-V3 identidades,score igual a cero en todos los regresores (logit y probit),máximo |score medio| 8.84e-15,1e-7,True
-V3 identidades,logit: tasa predicha igual a la observada,diferencia 1.11e-16,1e-9,True
-V3 identidades,"probabilidades ajustadas dentro de (0, 1)","mínimo 0.043, máximo 0.969","(0, 1)",True
-V3 identidades,matriz de regresores de rango completo,"rango 42 de 42; número de condición 1,583",rango completo y condición < 1e8,True
-V3 identidades,"hogares = jefes, un jefe por hogar, llave única, suma de niños por hogar","125,044 hogares = 125,044 jefes; duplicados 0; sin n_pro_viv habría 15,720",igualdad exacta,True
+verificación,diferencia máxima,tolerancia,pasa
+"Tasa de participación contra el INEGI (total, mujeres, hombres)",0.03215069132352255,0.05,True
+Efecto marginal promedio: get_margeff contra cálculo a mano,2.0539125955565396e-15,1e-10,True
+Logit: promedio predicho contra proporción observada,0.0,1e-09,True
