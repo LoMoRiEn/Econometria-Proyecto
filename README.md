@@ -158,7 +158,7 @@ El cuaderno hace tres comprobaciones y se detiene con un error si alguna falla:
 ## Cómo reproducir
 
 ```bash
-git clone https://github.com/alejandro0109005-gif/Econometr-a-Proyecto.git
+git clone https://github.com/LoMoRiEn/Econometria-Proyecto
 cd Econometr-a-Proyecto
 pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute --inplace codigo/proyecto.ipynb
