@@ -56,8 +56,3 @@ Lista de reproducibilidad del curso, recorrida. `[x]` = comprobado. `[ ]` = lo d
 - [x] Las referencias se abrieron y verificaron.
 - [x] Ningún número viene del asistente.
 - [X] **Cada integrante puede explicar cada parte del código.** Lo marca cada integrante.
-
-## Pendientes antes de entregar
-
-- [x] Confirmar la tabla de contribuciones del README.
-- [x] Enviar el correo con nombres, números de cuenta y la liga https://github.com/alejandro0109005-gif/Econometr-a-Proyecto.

@@ -50,6 +50,9 @@ con $f$ la derivada de $F$; en una variable 0/1 es el cambio en $P$ al pasar de 
   quedan entre 0 y 1 (aquí, entre 0.07 y 0.94).
 - **Errores estándar agrupados por unidad primaria de muestreo** (las zonas que sortea la encuesta): las mujeres de una
   misma zona se parecen entre sí. Con el agrupamiento los errores son hasta 29 % mayores que los clásicos (en `rural`).
+- **Colinealidad:** el factor de inflación de la varianza de las variables de hijos y niños está entre 1.18 y 1.84, así
+  que pueden ir juntas en el modelo; sólo `edad` y `edad2` salen altos (109 y 108), lo cual es esperable porque una se
+  calcula a partir de la otra (sección 2.1 del cuaderno).
 - **Lo que se reporta:** el **efecto marginal promedio**, es decir, cuánto cambia la probabilidad de participar, en puntos
   porcentuales, si una variable sube una unidad, promediado sobre todas las mujeres. No se usa el efecto en la media,
   que se calcula para una mujer imaginaria con el promedio de todo y aquí sale entre 11.5 % y 11.6 % más grande. Se usa el término técnico «efecto marginal», pero en este
