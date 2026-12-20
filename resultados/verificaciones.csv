@@ -1,4 +1,4 @@
 verificación,diferencia máxima,tolerancia,pasa
 "Tasa de participación contra el INEGI (total, mujeres, hombres)",0.03215069132352255,0.05,True
-Efecto marginal promedio: get_margeff contra cálculo a mano,2.0539125955565396e-15,1e-10,True
-Logit: promedio predicho contra proporción observada,0.0,1e-09,True
+Efecto marginal promedio: get_margeff contra cálculo a mano,2.095545958979983e-15,1e-10,True
+Logit: promedio predicho contra proporción observada,1.1102230246251565e-16,1e-09,True
